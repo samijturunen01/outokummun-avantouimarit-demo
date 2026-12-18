@@ -20,13 +20,10 @@ test('?aihe= preselects the topic and the membership topic asks for the address'
   await expect(page.locator('textarea[name="message"]')).toHaveCount(0)
 })
 
-test('the demo form validates, then says nothing was sent', async ({ page }) => {
-  const requests: string[] = []
-  page.on('request', (r) => {
-    if (!r.url().startsWith(new URL(url('/'), 'http://x').origin) && !r.url().includes('127.0.0.1') && !r.url().includes('localhost')) requests.push(r.url())
-  })
+test('the demo form validates, then says nothing was sent – and nothing leaves the site', async ({ page }) => {
   await page.goto(url('/jaseneksi'))
   await ready(page)
+  const origin = new URL(page.url()).origin
   const form = page.locator('form[data-form="contact"]')
   await form.locator('button[type="submit"]').click()
   await expect(page.locator('[data-error-summary]')).toBeVisible()
@@ -34,7 +31,11 @@ test('the demo form validates, then says nothing was sent', async ({ page }) => 
   await form.locator('input[name="email"]').fill('testi@example.com')
   await form.locator('input[name="address"]').fill('Testikatu 1, 83500 Outokumpu')
   await page.waitForTimeout(1600)
+  const sent: string[] = []
+  page.on('request', (r) => {
+    if (new URL(r.url()).origin !== origin || r.method() !== 'GET') sent.push(`${r.method()} ${r.url()}`)
+  })
   await form.locator('button[type="submit"]').click()
   await expect(page.locator('[data-form-status]')).toContainText('Demoversio – viestiä ei lähetetty.')
-  expect(requests).toEqual([])
+  expect(sent).toEqual([])
 })
