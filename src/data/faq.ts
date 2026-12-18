@@ -11,7 +11,7 @@ export const faq: readonly FaqItem[] = [
   {
     question: 'Pitääkö kokeilusta ilmoittaa etukäteen?',
     answer:
-      'Ei tarvitse. Tule tiistaina, torstaina tai sunnuntaina kaikille avoimelle vuorolle klo 19–21. Kertamaksu on 4 € ja opiskelijoille 2 €.',
+      'Ei tarvitse. Tule tiistaina, torstaina tai sunnuntaina kaikille avoimelle vuorolle klo 19–21. Kertamaksu on 4\u00a0€ ja opiskelijoille 2\u00a0€.',
   },
   {
     question: 'Miten kertamaksu maksetaan?',

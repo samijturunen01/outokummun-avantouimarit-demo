@@ -1,0 +1,53 @@
+# Outokummun Avantouimareiden uusi verkkosivusto
+
+Outokummun Avantouimarit ry:llä on jotain, mitä moni kaupunki kadehtisi: talven yli auki pysyvä avanto, vanha puulämmitteinen hirsisauna Kolmikannan rannalla ja aktiivinen joukko jäseniä, jotka lämmittävät saunan vuorotellen. Yhdistyksen Facebook-ryhmä on toiminut ilmoitustauluna vuodesta 2013, ja siellä on 326 jäsentä.
+
+Yhdistyksellä ei kuitenkaan ole omaa verkkosivustoa. Tämä ehdotus on siksi kokonaan uusi sivusto, joka kokoaa kaiken tarpeellisen yhteen paikkaan: uinti-illat, hinnat, paikan, ensikertalaisen ohjeet, jäseneksi liittymisen ja jäsenten käytännön ohjeet. Havainnot perustuvat yhdistyksen julkiseen Facebook-ryhmään, Google Mapsiin, Outokummun kaupungin matkailusivustoon ja muihin julkisiin lähteisiin, jotka tarkistettiin 18.12.2026.
+
+## Havainnot ja toteutetut ratkaisut
+
+| Osa-alue | Nykyisen digitaalisen läsnäolon havainnot | Uudessa verkkosivustossa toteutetut ratkaisut | Miksi asialla on merkitystä |
+|---|---|---|---|
+| Löydettävyys | Yhdistyksellä ei ole verkkosivustoa eikä omaa Google-yritysprofiilia. Verkkohauissa yhdistys näkyy vain muiden sivustojen maininnoissa, kuten kaupungin matkailusivulla. Ryhmässä on kysytty helmikuussa 2026: "Missä tälläinen paikka mahtais olla, kun monista yrityksistä huolimatta kummussa ole löytynyt tietoa." | Oma sivusto, jonka jokaisella sivulla on oma otsikko ja kuvaus hakukoneille. Sivuilla puhutaan samoilla sanoilla, joilla ihmiset hakevat: avantouinti, avantosauna, Outokumpu, Kolmikanta. | Uudet uimarit löytävät avannon itse. Jokainen löytäjä on mahdollinen kertakävijä ja myöhemmin jäsen. |
+| Ensivaikutelma | Facebook-ryhmän tiedot ovat hajallaan keskusteluissa. Tärkein tieto, eli milloin ja missä uidaan, löytyy vain kommenteista. | Etusivun ensimmäinen näkymä kertoo heti, mitä tarjotaan, missä ja milloin, ja mitä kokeilu maksaa. Taustalla on yhdistyksen oma kuva valaistusta laiturista. | Kävijä ymmärtää muutamassa sekunnissa, että avantoon pääsee helposti ja edullisesti. |
+| Uinti-illat ja ajantasainen tila | Ajat (tiistai, torstai ja sunnuntai: jäsenet klo 17–19, kaikki kävijät klo 19–21) on kerrottu vain vastauksissa yksittäisiin kysymyksiin. | Viikkokaavio näyttää uinti-illat ja vuorot. Sivu kertoo myös reaaliaikaisesti Suomen ajassa, onko avanto juuri nyt auki tai milloin seuraava uinti-ilta on. Ilmoitetut poikkeukset, kuten jouluaatto, on huomioitu. | Kukaan ei aja Kolmikantaan suljetun oven taakse. Samat kysymykset ryhmässä vähenevät, mikä säästää ylläpitäjien aikaa. |
+| Hinnat ja maksaminen | Kokouksessa 11.10.2026 vahvistetut maksut on julkaistu yhdessä ryhmän viestissä. Kertamaksun maksutapa (käteinen lippaaseen tai MobilePay) löytyy vain kommentista. | Hinnat näkyvät selkeästi etusivulla ja omassa taulukossaan: kertakävijä 4 €, opiskelija 2 €, jäsen 50 € vuodessa ja 1 € kerralta. Maksutapa on kerrottu heti hintojen vieressä. | Avoin hinnoittelu madaltaa kynnystä tulla kokeilemaan ja vähentää epävarmuutta paikan päällä. |
+| Ensikertalaisen opastus | Uudet kävijät kysyvät ryhmässä toistuvasti samoja asioita: pitääkö ilmoittautua, onko miesten ja naisten vuoroja, miten maksetaan ja missä paikka on. | Oma sivu ensikertalaiselle: mitä ottaa mukaan, miten ilta etenee, sekasaunassa ollaan uima-asussa ja avantoon ei mennä yksin. Usein kysytyt kysymykset on koottu ryhmän todellisista kysymyksistä. | Uusi kävijä uskaltaa tulla, kun hän tietää etukäteen, mitä odottaa. Selkeä turvallisuusohje suojaa myös yhdistystä. |
+| Paikan esittely | Paikasta on hienoja kuvia, mutta ne ovat hajallaan ryhmän kuvavirrassa vuosien ajalta. | "Saunalta avantoon" -osio näyttää pukuhuoneen, saunan, pesuhuoneen, polun ja avannon yksi kerrallaan. Lisäksi kauden kulku lokakuusta huhtikuuhun näytetään yhdistyksen omilla kuvilla. | Kun paikan näkee etukäteen, ensimmäinen käynti tuntuu tutulta. Aidot kuvat rakentavat luottamusta paremmin kuin mikään teksti. |
+| Sijainti ja saapuminen | Ryhmässä osoite on kerrottu kommentissa. Google Mapsissa avantosaunaa ei löydy omalla nimellään, vain leirikeskuksena. | Osoite, kartta ja reittiohjepainike Google Mapsiin. Puhelimella reittiohje ja uintiajat ovat aina näkyvissä ruudun alareunassa. | Perille löytäminen on helppoa myös paikkakunnalla vieraileville ja pimeällä talvi-illalla. |
+| Jäseneksi liittyminen | Liittymisohje on yhdessä viestissä marraskuulta 2025: nimi uintilistaan ja yhteystiedot yksityishenkilön sähköpostiin tai tekstiviestillä. | Oma sivu jäsenyydelle: edut, kolme selkeää askelta ja jäsenilmoituslomake. Laskuri näyttää, millä käyntimäärällä jäsenyys tulee edullisemmaksi (kertamaksuun verrattuna noin 17 käyntiä kaudessa). | Säännölliset kävijät näkevät jäsenyyden hyödyn itse. Lisää jäseniä tarkoittaa vakaampaa taloutta ja enemmän käsiä talkoisiin. |
+| Talkoolämmittäjät | Ryhmässä on toistuvasti pyydetty lisää saunanlämmittäjiä, ja muutama jäsen lämmittää saunan yhä uudelleen. | Lämmitysvuoron hyvitys (10 uintia) kerrotaan selvästi. Lomakkeessa on oma aihe lämmittäjäksi ilmoittautumiseen, ja jäsenilmoituksessa voi rastia halukkuutensa lämmitysvuoroihin. | Lämmitysvuorot jakautuvat useammalle, ja sauna pysyy auki joka uinti-iltana. |
+| Jäsenten käytännöt | Ohjeet avaimen palautuksesta, pattereista, valoista ja pumpun katkaisijasta ovat eri viesteissä usean vuoden ajalta. | Yhdistys-sivulla on lämmittäjän ja viimeisen lähtijän muistilista sekä yhteiset pelisäännöt "Avantosauna – hyvän mielen paikka". | Selkeät ohjeet vähentävät kadonneita avaimia ja jäätyneitä pumppuja sekä hallituksen muistutusviestejä. |
+| Yhteydenotto | Yhteydenotto onnistuu vain Facebookin kautta. Kaikilla ei ole Facebookia, eikä yhdistyksellä ole julkista sähköpostiosoitetta. | Yhteydenottolomake, jossa valitaan aihe: jäsenyys, uintivuorot, lämmitys tai muu asia. Facebook-ryhmä on edelleen näkyvästi esillä ajankohtaisten tietojen kanavana. | Myös ne, jotka eivät käytä Facebookia, tavoittavat yhdistyksen. Viestit tulevat valmiiksi lajiteltuina. |
+| Ilme | Yhdistyksellä ei ole löydettävissä logoa tai vakiintunutta visuaalista ilmettä. | Ilme on rakennettu yhdistyksen omista kuvista: illan sininen hetki, laiturin lampun ja kiukaan tulen lämpö, lumi sekä avannon portaat. Sivustolle on luotu ehdotus tunnusmerkiksi, jossa portaat laskeutuvat veteen. | Tunnistettava ilme tekee yhdistyksestä uskottavan ja muistettavan, myös yhteistyökumppaneiden ja kaupungin silmissä. |
+| Mobiilikäyttö | Facebook-ryhmän tietoja on vaikea etsiä puhelimella, koska haku vaatii vierittämistä ja kommenttien avaamista. | Sivusto on suunniteltu ensin puhelimelle: suuret painikkeet, uintiajat ja reittiohje aina saatavilla, ja kaikki tieto luettavissa ilman vierittämistä sivuttain. | Moni etsii tietoa puhelimella juuri ennen lähtöä tai matkalla saunalle. |
+| Nopeus | Ei aiempaa sivustoa. | Kuvat on mitoitettu kullekin näytölle sopiviksi, alempana sivulla olevat kuvat ladataan vasta tarvittaessa, ja kuville on varattu tila etukäteen, jottei sisältö hypi latautuessa. Kartta ladataan vasta, kun sen avaa. | Nopea sivu toimii myös heikolla mobiiliyhteydellä, eikä kävijä luovuta kesken. |
+| Saavutettavuus | Ei aiempaa sivustoa. | Selkeät kontrastit, näppäimistöllä käytettävä navigointi, kuvien tekstivastineet, ymmärrettävät lomakkeiden virheilmoitukset ja tuki käyttäjille, jotka haluavat vähemmän liikettä. | Sivusto palvelee kaikenikäisiä avantouimareita, myös ruudunlukijan käyttäjiä. |
+| Tietosuoja ja luotettavuus | Ei aiempaa sivustoa. | Sivustolla on tietosuojaseloste. Kartta ei lataudu ilman kävijän lupaa, eikä sivustolla ole seurantaevästeitä. | Yhdistys käsittelee jäsentensä tietoja vastuullisesti, mikä lisää luottamusta. |
+
+## Ennen julkaisua vahvistettavat tiedot
+
+Seuraavat asiat on tarkistettava yhdistyksen kanssa ennen kuin sivusto otetaan käyttöön:
+
+- **Osoite:** Google ja leirikeskus käyttävät osoitetta Rikkarannantie 51. Ryhmässä on mainittu myös Rikkarannantie 52. Sivustolla on nyt osoite 51.
+- **Uinti-iltojen kellonajat:** sivustolla on jäsenille klo 17–19 ja kaikille klo 19–21. Marraskuussa 2026 ryhmässä ehdotettiin arki-iltojen lyhentämistä klo 17–20. Onko muutos tehty?
+- **Kauden päättyminen:** kausi päättyi keväällä 2024 ja 2026 huhtikuun 30. päivänä. Sivusto olettaa saman päivän keväälle 2027.
+- **Yhteystiedot:** yhdistyksellä ei ole julkista sähköpostiosoitetta. Mihin osoitteeseen lomakkeen viestit ohjataan, ja halutaanko sivuille puhelinnumero?
+- **MobilePay:** kertamaksun MobilePay-numero voidaan julkaista sivuilla, jos yhdistys haluaa.
+- **Y-tunnus ja kotipaikka:** näitä ei löytynyt julkisista rekistereistä. Ne lisätään sivuille, jos yhdistyksellä ne on.
+- **Tunnusmerkki:** yhdistykseltä ei löytynyt logoa. Sivuston tunnusmerkki on ehdotus, joka hyväksytetään tai korvataan yhdistyksen omalla logolla.
+- **Lainaukset:** sivustolla on kaksi lainausta yhdistyksen Facebook-ryhmästä (Marko K.). Kirjoittajalta kannattaa varmistaa, että lainauksia saa käyttää.
+- **Tietosuojaseloste:** yhdistys päättää, kuinka kauan lomakkeella lähetettyjä viestejä säilytetään, ja hyväksyy selosteen tekstin.
+
+Toiveena, ei edellytyksenä julkaisulle: uusi terävä iltakuva lumisesta laiturista ja avannosta, laaja kuva saunan lauteista sekä yhteiskuva jäsenistä (kaikkien luvalla) tekisivät sivustosta vielä elävämmän.
+
+## Kaupallisesti merkittävimmät parannukset
+
+1. **Avannolle oma osoite verkossa.** Yhdistyksellä on ensimmäistä kertaa oma sivusto, jonka hakukoneet voivat löytää ja näyttää esimerkiksi haulla "avantouinti Outokumpu". Löydettävyys voi tuoda uusia kertakävijöitä, joista osa liittyy jäseniksi.
+2. **"Onko avanto auki tänään?" saa vastauksen heti.** Ajantasainen tila ja viikkokaavio vähentävät turhia kysymyksiä ja turhia ajomatkoja. Ensimmäinen käynti on helpompi sopia omaan iltaan.
+3. **Kynnys kokeilla madaltuu.** Hinnat, maksutapa, mukaan otettavat tavarat ja turvallisuusohjeet ovat yhdellä sivulla. Epävarmuus on avantouinnin kokeilun suurin este.
+4. **Jäsenyys myy itse itsensä.** Laskuri osoittaa, että säännölliselle uimarille jäsenyys on edullisin vaihtoehto. Jäsenilmoituksen voi tehdä heti. Jäsenmaksut ja uintimaksut ovat yhdistyksen talouden perusta.
+5. **Talkoolaisia on helpompi saada.** Lämmitysvuoron hyvitys näkyy kaikkialla, ja lämmittäjäksi voi ilmoittautua lomakkeella. Kun vuorot jakautuvat useammalle, sauna pysyy auki joka ilta.
+6. **Ylläpitäjien työ kevenee.** Toistuvat kysymykset ja jäsenten muistutukset löytyvät valmiina sivustolta, ja Facebook-ryhmä jää ajankohtaisille ilmoituksille.
+
+Vaikutukset ovat odotettavissa olevia hyötyjä, eivät mitattuja tuloksia. Niitä voidaan seurata julkaisun jälkeen esimerkiksi reittiohjeiden avausten, jäsenilmoitusten ja lämmittäjäksi ilmoittautumisten määrällä.

@@ -80,10 +80,10 @@ export function SiteLayout() {
           </nav>
           <button
             {...menu.buttonProps}
-            className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/25 px-3.5 font-semibold text-white lg:hidden"
+            className="inline-flex h-11 min-w-11 flex-none items-center justify-center gap-2 rounded-lg border border-white/25 px-3 font-semibold text-white lg:hidden"
           >
             {menu.open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-            {menu.open ? 'Sulje' : 'Valikko'}
+            <span className="max-[359px]:sr-only">{menu.open ? 'Sulje' : 'Valikko'}</span>
           </button>
         </div>
         <nav
@@ -159,7 +159,7 @@ function SiteFooter() {
             </li>
             <li className="text-white/70">Kausi lokakuusta huhtikuun loppuun</li>
             <li className="pt-2">
-              Kertamaksu {prices.kertakavija} €, opiskelijat {prices.opiskelija} €
+              Kertamaksu {prices.kertakavija}&nbsp;€, opiskelijat {prices.opiskelija}&nbsp;€
             </li>
           </ul>
         </div>

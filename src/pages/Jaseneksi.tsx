@@ -7,7 +7,7 @@ import { prices } from '../data/uinti'
 
 const benefits = [
   { icon: Clock3, title: 'Oma vuoro klo 17–19', text: 'Jäsenet saunovat ja uivat ensin, ennen kuin vuoro aukeaa kaikille kello 19.' },
-  { icon: PiggyBank, title: `Uinti ${prices.jasenenUinti} € kerralta`, text: `Jäsenmaksu on ${prices.jasenmaksu} € vuodessa, ja jokainen uinti maksaa ${prices.jasenenUinti} €. Uinnit laskutetaan keväällä.` },
+  { icon: PiggyBank, title: `Uinti ${prices.jasenenUinti}\u00a0€ kerralta`, text: `Jäsenmaksu on ${prices.jasenmaksu}\u00a0€ vuodessa, ja jokainen uinti maksaa ${prices.jasenenUinti}\u00a0€. Uinnit laskutetaan keväällä.` },
   { icon: Flame, title: `Lämmitysvuorosta ${prices.lammityshyvitys} uintia`, text: 'Kun lämmität saunan, sinulle hyvitetään kymmenen uintikertaa – ja sauna pysyy kaikille auki.' },
   { icon: Vote, title: 'Äänesi kuuluu', text: 'Sääntömääräisessä vuosikokouksessa saunalla päätetään yhdessä maksuista ja toiminnasta.' },
 ]
@@ -20,9 +20,9 @@ export function JaseneksiPage() {
         phoneImage="band-kiuas-puhelin"
         alt="Puulämmitteinen kiuas, halkopinot ja auringonvalo saunan seinällä"
         focus={{ desktop: '50% 55%', phone: '45% 55%' }}
-        eyebrow={`Jäsenmaksu ${prices.jasenmaksu} € / vuosi`}
+        eyebrow={`Jäsenmaksu ${prices.jasenmaksu}\u00a0€ / vuosi`}
         title="Liity jäseneksi – avanto on silloin vähän sinunkin"
-        lead={`Oma vuoro kello 17–19, uinti ${prices.jasenenUinti} € kerralta ja hyvitys jokaisesta lämmitysvuorosta.`}
+        lead={`Oma vuoro kello 17–19, uinti ${prices.jasenenUinti}\u00a0€ kerralta ja hyvitys jokaisesta lämmitysvuorosta.`}
         actions={
           <>
             <SectionLink to="/jaseneksi#liity" className="btn btn-hehku">
@@ -44,7 +44,7 @@ export function JaseneksiPage() {
             title="Säännöllinen avantouimari saa jäsenenä enemmän"
             lead="Kun käyt avannolla viikoittain, jäsenyys on edullisin tapa uida – ja samalla olet mukana pitämässä Kolmikannan avantosaunaa käynnissä."
           />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {benefits.map((b) => (
               <li key={b.title} className="rounded-2xl border border-jaa bg-white p-6">
                 <span className="grid h-11 w-11 place-items-center rounded-lg bg-yo text-hehku">
@@ -65,7 +65,7 @@ export function JaseneksiPage() {
               id="laskuri"
               eyebrow="Jäsenyyslaskuri"
               title="Kannattaako jäsenyys?"
-              lead={`Kertakävijänä maksat ${prices.kertakavija} € kerralta. Jäsenenä maksat ${prices.jasenmaksu} € vuodessa ja ${prices.jasenenUinti} € kerralta. Siirrä liukusäädintä ja katso, kumpi on edullisempi.`}
+              lead={`Kertakävijänä maksat ${prices.kertakavija}\u00a0€ kerralta. Jäsenenä maksat ${prices.jasenmaksu}\u00a0€ vuodessa ja ${prices.jasenenUinti}\u00a0€ kerralta. Siirrä liukusäädintä ja katso, kumpi on edullisempi.`}
             />
           </div>
           <div className="lg:col-span-8">
@@ -82,7 +82,7 @@ export function JaseneksiPage() {
               {[
                 ['Ilmoita tietosi', 'Lähetä nimesi, postiosoitteesi ja puhelinnumerosi lomakkeella. Yhdistys tarvitsee ne laskutusta varten.'],
                 ['Merkitse uintisi listaan', 'Kirjoita nimesi saunalla olevaan uintilistaan aina, kun uit.'],
-                ['Maksa keväällä', `Jäsenmaksu ja uinnit (${prices.jasenenUinti} € / kerta) laskutetaan kauden lopulla. Lämmitysvuoroista saadut uinnit hyvitetään.`],
+                ['Maksa keväällä', `Jäsenmaksu ja uinnit (${prices.jasenenUinti}\u00a0€ / kerta) laskutetaan kauden lopulla. Lämmitysvuoroista saadut uinnit hyvitetään.`],
               ].map(([t, d], i) => (
                 <li key={t} className="flex gap-4">
                   <span className="grid h-10 w-10 flex-none place-items-center rounded-full bg-yo font-display text-lg font-semibold text-hehku">{i + 1}</span>

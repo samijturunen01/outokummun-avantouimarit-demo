@@ -121,7 +121,7 @@ export function AvantosaunaPage() {
               </Link>
             </div>
             <p className="mt-6 text-harmaa">
-              Kertamaksu {prices.kertakavija} € (opiskelijat {prices.opiskelija} €) maksetaan saunalla käteisellä tai MobilePaylla.
+              Kertamaksu {prices.kertakavija}&nbsp;€ (opiskelijat {prices.opiskelija}&nbsp;€) maksetaan saunalla käteisellä tai MobilePaylla.
             </p>
           </div>
           <div className="lg:col-span-6">

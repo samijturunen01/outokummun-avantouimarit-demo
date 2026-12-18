@@ -70,7 +70,7 @@ function Hero() {
           </h1>
           <p className="mt-3 text-base text-white/90 sm:mt-4 sm:text-xl">
             Avanto auki ja vanha hirsisauna lämpimänä tiistaisin, torstaisin ja sunnuntaisin. Kokeilemaan pääset ilman ilmoittautumista –
-            kertamaksu {prices.kertakavija} €, opiskelijoille {prices.opiskelija} €.
+            kertamaksu {prices.kertakavija}&nbsp;€, opiskelijoille {prices.opiskelija}&nbsp;€.
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-6 sm:gap-3">
             <Link to="/kokeile-avantoa" className="btn btn-hehku max-sm:min-h-11 max-sm:px-4 max-sm:text-[0.95rem]" onClick={() => track('cta_click', { location: 'hero', label: 'tule_kokeilemaan' })}>
@@ -111,8 +111,8 @@ function Hero() {
 function Evenings() {
   return (
     <section aria-labelledby="illat-title" className="on-light py-20 md:py-28">
-      <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
+      <div className="wrap grid gap-12 xl:grid-cols-12 xl:gap-16">
+        <div className="xl:col-span-5">
           <SectionHead
             id="illat-title"
             eyebrow="Kolme iltaa viikossa"
@@ -128,7 +128,7 @@ function Evenings() {
             .
           </p>
         </div>
-        <div className="lg:col-span-7">
+        <div className="xl:col-span-7">
           <WeekSchedule />
         </div>
       </div>
@@ -138,9 +138,9 @@ function Evenings() {
 
 function Prices() {
   const rows = [
-    { who: 'Kertakävijä', price: `${prices.kertakavija} €`, unit: 'kerta', note: 'Avoin vuoro klo 19–21' },
-    { who: 'Opiskelija', price: `${prices.opiskelija} €`, unit: 'kerta', note: 'Avoin vuoro klo 19–21' },
-    { who: 'Jäsen', price: `${prices.jasenmaksu} €`, unit: 'vuosi', note: `+ ${prices.jasenenUinti} € uinti · oma vuoro klo 17–19` },
+    { who: 'Kertakävijä', price: `${prices.kertakavija}\u00a0€`, unit: 'kerta', note: 'Avoin vuoro klo 19–21' },
+    { who: 'Opiskelija', price: `${prices.opiskelija}\u00a0€`, unit: 'kerta', note: 'Avoin vuoro klo 19–21' },
+    { who: 'Jäsen', price: `${prices.jasenmaksu}\u00a0€`, unit: 'vuosi', note: `+ ${prices.jasenenUinti}\u00a0€ uinti · oma vuoro klo 17–19` },
   ]
   return (
     <section aria-labelledby="hinnat-title" className="on-dark relative overflow-hidden bg-yo py-20 text-white md:py-28">
@@ -234,7 +234,7 @@ function Place() {
 function FirstTime() {
   const steps = [
     { t: 'Tule klo 19 Kolmikantaan', d: 'Tiistaina, torstaina tai sunnuntaina. Ilmoittautumista ei tarvita.' },
-    { t: 'Maksa kertamaksu', d: `${prices.kertakavija} €, opiskelijat ${prices.opiskelija} € – käteisellä lippaaseen tai MobilePaylla.` },
+    { t: 'Maksa kertamaksu', d: `${prices.kertakavija}\u00a0€, opiskelijat ${prices.opiskelija}\u00a0€ – käteisellä lippaaseen tai MobilePaylla.` },
     { t: 'Lämmittele löylyissä', d: 'Sekasaunassa ollaan uima-asussa. Ota pyyhe mukaan.' },
     { t: 'Portaita avantoon', d: 'Rauhassa ja aina niin, että paikalla on muitakin. Yksin ei avantoon mennä.' },
   ]
@@ -243,9 +243,9 @@ function FirstTime() {
       <div className="wrap">
         <SectionHead id="eka-title" eyebrow="Ensimmäistä kertaa?" title="Neljä askelta avantoon" />
         {/* The steps descend like the avanto stairs – the brand motif as layout. */}
-        <ol className="mt-12 grid gap-4 md:grid-cols-4 md:items-start">
+        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
           {steps.map((s, i) => (
-            <li key={s.t} className="rounded-2xl border border-jaa bg-white p-6 md:[margin-top:calc(var(--i)*2.25rem)]" style={{ '--i': i } as CSSProperties}>
+            <li key={s.t} className="rounded-2xl border border-jaa bg-white p-6 lg:[margin-top:calc(var(--i)*2.25rem)]" style={{ '--i': i } as CSSProperties}>
               <span className="font-display text-5xl leading-none font-semibold text-kupari">{i + 1}</span>
               <h3 className="mt-4 text-xl text-yo">{s.t}</h3>
               <p className="mt-2 text-harmaa">{s.d}</p>

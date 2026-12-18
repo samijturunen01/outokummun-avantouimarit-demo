@@ -9,8 +9,8 @@ const week: Weekday[] = [1, 2, 3, 4, 5, 6, 0]
 function SlotBlock({ who, from, to, label, compact = false }: (typeof slots)[number] & { compact?: boolean }) {
   const members = who === 'jasenet'
   return (
-    <div className={`min-w-0 rounded-lg ${compact ? 'px-1.5 py-2 text-center' : 'px-3 py-2.5'} ${members ? 'bg-sini text-white' : 'bg-hehku text-yo'}`}>
-      <p className={`font-bold uppercase opacity-90 ${compact ? 'text-[0.62rem] tracking-[0.02em]' : 'text-[0.78rem] tracking-wide'}`}>{members ? 'Jäsenet' : 'Kaikki'}</p>
+    <div className={`min-w-0 rounded-lg ${compact ? 'px-1.5 py-2 text-center' : 'px-2.5 py-2 sm:px-3 sm:py-2.5'} ${members ? 'bg-sini text-white' : 'bg-hehku text-yo'}`}>
+      <p className={`font-bold uppercase opacity-90 ${compact ? 'text-[0.62rem] tracking-[0.02em]' : 'text-[0.7rem] tracking-[0.03em] sm:text-[0.78rem] sm:tracking-wide'}`}>{members ? 'Jäsenet' : 'Kaikki'}</p>
       <p className={`nowrap font-display leading-tight font-semibold ${compact ? 'text-base' : 'text-lg'}`}>
         {formatTime(from)}–{formatTime(to)}
       </p>
@@ -29,8 +29,8 @@ export function WeekSchedule() {
           .slice()
           .sort((a, b) => (a || 7) - (b || 7))
           .map((d) => (
-            <li key={d} className="grid grid-cols-[6.5rem_1fr_1fr] items-center gap-2">
-              <p className="font-display text-lg font-semibold text-yo capitalize">{weekdayNames[d]}</p>
+            <li key={d} className="grid grid-cols-[5rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2 sm:grid-cols-[6.5rem_minmax(0,1fr)_minmax(0,1fr)]">
+              <p className="font-display text-base font-semibold text-yo capitalize sm:text-lg">{weekdayNames[d]}</p>
               {slots.map((s) => (
                 <SlotBlock key={s.who} {...s} />
               ))}

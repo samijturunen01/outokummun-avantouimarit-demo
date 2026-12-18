@@ -19,7 +19,7 @@ export function KokeilePage() {
         focus={{ desktop: '50% 60%', phone: '45% 60%' }}
         eyebrow="Avoin vuoro ti, to ja su klo 19–21"
         title="Kokeile avantoa – ovi on auki kaikille"
-        lead={`Ei ilmoittautumista. Kertamaksu ${prices.kertakavija} €, opiskelijat ${prices.opiskelija} €.`}
+        lead={`Ei ilmoittautumista. Kertamaksu ${prices.kertakavija}\u00a0€, opiskelijat ${prices.opiskelija}\u00a0€.`}
         actions={
           <>
             <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-hehku" onClick={() => track('directions_click', { location: 'kokeile_band' })}>
@@ -52,8 +52,8 @@ export function KokeilePage() {
       </nav>
 
       <section aria-labelledby="uintiajat" className="on-light py-16 md:py-24">
-        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+        <div className="wrap grid gap-12 xl:grid-cols-12 xl:gap-16">
+          <div className="xl:col-span-5">
             <SectionHead
               id="uintiajat"
               eyebrow={`Kausi ${season.label}`}
@@ -69,7 +69,7 @@ export function KokeilePage() {
               , joten kurkkaa sinne ennen lähtöä.
             </p>
           </div>
-          <div className="lg:col-span-7">
+          <div className="xl:col-span-7">
             <WeekSchedule />
           </div>
         </div>
@@ -107,14 +107,14 @@ export function KokeilePage() {
                   <th scope="row" className="py-4 pr-4 font-semibold">
                     Kertakävijä
                   </th>
-                  <td className="py-4 pr-4 font-display text-2xl font-semibold text-hehku">{prices.kertakavija} € / kerta</td>
+                  <td className="py-4 pr-4 font-display text-2xl font-semibold text-hehku">{prices.kertakavija}&nbsp;€ / kerta</td>
                   <td className="hidden py-4 text-white/80 sm:table-cell">klo 19–21</td>
                 </tr>
                 <tr className="border-b border-white/10">
                   <th scope="row" className="py-4 pr-4 font-semibold">
                     Opiskelija
                   </th>
-                  <td className="py-4 pr-4 font-display text-2xl font-semibold text-hehku">{prices.opiskelija} € / kerta</td>
+                  <td className="py-4 pr-4 font-display text-2xl font-semibold text-hehku">{prices.opiskelija}&nbsp;€ / kerta</td>
                   <td className="hidden py-4 text-white/80 sm:table-cell">klo 19–21</td>
                 </tr>
                 <tr>
@@ -122,8 +122,8 @@ export function KokeilePage() {
                     Jäsen
                   </th>
                   <td className="py-4 pr-4">
-                    <span className="font-display text-2xl font-semibold text-hehku">{prices.jasenmaksu} € / vuosi</span>
-                    <span className="block text-base text-white/80">+ {prices.jasenenUinti} € / uinti</span>
+                    <span className="font-display text-2xl font-semibold text-hehku">{prices.jasenmaksu}&nbsp;€ / vuosi</span>
+                    <span className="block text-base text-white/80">+ {prices.jasenenUinti}&nbsp;€ / uinti</span>
                   </td>
                   <td className="hidden py-4 text-white/80 sm:table-cell">oma vuoro klo 17–19</td>
                 </tr>
@@ -156,7 +156,7 @@ export function KokeilePage() {
               <li>Juotavaa löylyjen väliin</li>
               <li>Avantotossut tai villasukat liukkaalle laiturille</li>
               <li>
-                Kertamaksu: {prices.kertakavija} € tai opiskelijana {prices.opiskelija} €, käteisellä tai MobilePaylla
+                Kertamaksu: {prices.kertakavija}&nbsp;€ tai opiskelijana {prices.opiskelija}&nbsp;€, käteisellä tai MobilePaylla
               </li>
             </ul>
             <h3 className="mt-10 text-2xl text-yo">Ilta vaihe vaiheelta</h3>

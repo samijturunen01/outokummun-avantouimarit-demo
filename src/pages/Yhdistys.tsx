@@ -11,7 +11,7 @@ const timeline = [
   { year: '2016', text: 'Paikallislehden ilmoitus: Outokummun avantouimarit aloittavat uintikauden Kolmikannan saunalla – uintipäivät tiistai, torstai ja sunnuntai.' },
   { year: '2018', text: 'Sääntömääräinen vuosikokous pidetään 28.10. Kolmikannan saunalla – syksyinen kokous saunalla on yhä yhdistyksen tapa.' },
   { year: '2023', text: 'Kausi päätetään makkaranpaistoon – perinne, joka jatkuu.' },
-  { year: '2026', text: `Vuosikokous vahvistaa maksut 11.10.: jäsenmaksu ${prices.jasenmaksu} €, kertamaksu ${prices.kertakavija} € ja opiskelijoille ${prices.opiskelija} €.` },
+  { year: '2026', text: `Vuosikokous vahvistaa maksut 11.10.: jäsenmaksu ${prices.jasenmaksu}\u00a0€, kertamaksu ${prices.kertakavija}\u00a0€ ja opiskelijoille ${prices.opiskelija}\u00a0€.` },
 ]
 
 const rules = [

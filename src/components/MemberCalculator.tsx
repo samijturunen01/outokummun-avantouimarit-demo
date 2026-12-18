@@ -75,7 +75,7 @@ export function MemberCalculator() {
           </div>
           <label className="flex cursor-pointer items-center gap-3 font-semibold text-yo">
             <input type="checkbox" checked={student} onChange={(e) => setStudent(e.target.checked)} className="h-5 w-5 accent-sini" />
-            Vertaa opiskelijahintaan ({prices.opiskelija} € / kerta)
+            Vertaa opiskelijahintaan ({prices.opiskelija}&nbsp;€ / kerta)
           </label>
         </div>
 
@@ -94,7 +94,7 @@ export function MemberCalculator() {
                   <span className="block h-3 overflow-hidden rounded-full bg-lumi-2">
                     <span className={`block h-full rounded-full ${r.color} transition-[width] duration-500`} style={{ width: `${(r.value / max) * 100}%` }} />
                   </span>
-                  <span className="mt-1.5 block font-display text-3xl font-semibold text-yo">{r.value} €</span>
+                  <span className="mt-1.5 block font-display text-3xl font-semibold text-yo">{r.value}&nbsp;€</span>
                 </dd>
               </div>
             ))}
@@ -112,8 +112,8 @@ export function MemberCalculator() {
         </div>
       </div>
       <p className="mt-6 text-sm text-harmaa">
-        Laskuri on suuntaa-antava. Jäsenmaksu {prices.jasenmaksu} € / vuosi ja jäsenen uinti {prices.jasenenUinti} € / kerta, kertamaksu {prices.kertakavija} € ja
-        opiskelijoille {prices.opiskelija} € (vahvistettu {prices.confirmed}).
+        Laskuri on suuntaa-antava. Jäsenmaksu {prices.jasenmaksu}&nbsp;€ / vuosi ja jäsenen uinti {prices.jasenenUinti}&nbsp;€ / kerta, kertamaksu {prices.kertakavija}&nbsp;€ ja
+        opiskelijoille {prices.opiskelija}&nbsp;€ (vahvistettu {prices.confirmed}).
       </p>
     </div>
   )
