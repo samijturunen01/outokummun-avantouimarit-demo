@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Outokummun Avantouimarit</title>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#2B4C99"/>
+  <path d="M11 19H23V28H33V37H43V46" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M9 51.5c3.7-3 7.3-3 11 0s7.3 3 11 0 7.3-3 11 0 7.3 3 11 0" fill="none" stroke="#A9C1EE" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="48" cy="17" r="5.2" fill="#EBA556"/>
+</svg>

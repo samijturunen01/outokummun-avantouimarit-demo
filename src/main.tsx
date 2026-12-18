@@ -2,6 +2,8 @@ import { startTransition, StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import { App } from './app/App'
+import '@fontsource-variable/fraunces/opsz.css'
+import '@fontsource-variable/figtree'
 import './styles/index.css'
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'

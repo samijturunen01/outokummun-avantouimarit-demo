@@ -1,14 +1,24 @@
 /**
- * PROJECT WIRING: which layout and page component render each route of src/routes.ts.
- *
- * STARTER: points to the neutral test interface in src/examples. When the real design starts,
- * build the project's own layout and pages (e.g. src/layout, src/pages, src/components), map
- * them here, and delete src/examples.
+ * PROJECT WIRING: layout, 404 page and route id → page component (src/routes.ts).
  */
 import type { ComponentType } from 'react'
-import { ExampleLayout, ExampleNotFound, examplePages } from '../examples/pages'
+import { SiteLayout } from '../layout/SiteLayout'
+import { AvantosaunaPage } from '../pages/Avantosauna'
+import { HomePage } from '../pages/Home'
+import { JaseneksiPage } from '../pages/Jaseneksi'
+import { KokeilePage } from '../pages/Kokeile'
+import { NotFoundPage as NotFound, PrivacyPage } from '../pages/Utility'
+import { YhdistysPage } from '../pages/Yhdistys'
+import { YhteystiedotPage } from '../pages/Yhteystiedot'
 
-export const Layout: ComponentType = ExampleLayout
-export const NotFoundPage: ComponentType = ExampleNotFound
-/** Route id → page component (every page route needs one). */
-export const pages: Record<string, ComponentType> = examplePages
+export const Layout: ComponentType = SiteLayout
+export const NotFoundPage: ComponentType = NotFound
+export const pages: Record<string, ComponentType> = {
+  home: HomePage,
+  kokeile: KokeilePage,
+  avantosauna: AvantosaunaPage,
+  jaseneksi: JaseneksiPage,
+  yhdistys: YhdistysPage,
+  yhteystiedot: YhteystiedotPage,
+  privacy: PrivacyPage,
+}

@@ -111,35 +111,35 @@ export interface SiteConfig {
 }
 
 export const site = {
-  name: 'Outokummun avantouimarit ry',
+  name: 'Outokummun Avantouimarit ry',
   package: 'apollo',
   mode: 'demo',
   defaultLocale: 'fi',
   locales: ['fi'],
   deployment: {
     repository: 'outokummun-avantouimarit-demo',
-    githubOwner: '',
+    githubOwner: 'samijturunen01',
     productionUrl: '',
   },
   business: {
     // legalName, businessId, phone, email and address: src/content/business.json (TALOS-managed facts)
     ...businessFacts,
-    areaServed: [],
-    sameAs: [],
-    schemaType: 'LocalBusiness',
+    areaServed: ['Outokumpu'],
+    sameAs: ['https://www.facebook.com/groups/507866165962075'],
+    schemaType: 'SportsClub',
   },
   seo: {
-    titleTemplate: '%s | Outokummun avantouimarit ry',
-    ogImage: '',
-    ogImageAlt: '',
+    titleTemplate: '%s | Outokummun Avantouimarit ry',
+    ogImage: 'og.jpg',
+    ogImageAlt: 'Outokummun Avantouimarit ry – avanto ja puusauna Kolmikannassa',
   },
   forms: {
     captchaAction: 'contact',
   },
   privacy: {
-    updated: '2026-12-03',
+    updated: '2026-12-18',
     retention: {},
-    embeds: [],
+    embeds: ['google-maps'],
   },
   integrations: {
     analytics: { selected: false, provider: 'ga4' },
@@ -147,6 +147,6 @@ export const site = {
     payments: { selected: false, provider: '' },
   },
   performance: {
-    preloadFonts: [],
+    preloadFonts: ['fraunces-latin-opsz-normal', 'figtree-latin-wght-normal'],
   },
 } satisfies SiteConfig as SiteConfig

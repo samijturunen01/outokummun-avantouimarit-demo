@@ -12,8 +12,33 @@
  * Define the customer's tokens in @theme (colours, fonts, spacing scale …) and build the design
  * in the project's own components.
  */
+/*
+ * Outokummun Avantouimarit – "Iltavuoro" design system. No logo exists, so every token comes from
+ * the brand in the wild (the association's own photos, docs/PROJECT_STATUS.md "Brand kit"):
+ * the night over Kolmikanta, the blue hour, the pier lamp and the stove fire, snow and ice,
+ * the log walls and the red lifebuoy.
+ */
 @theme {
-  /* Customer design tokens, e.g. --color-brand: …; --font-display: …; */
+  --color-yo: #0b1628; /* night: 006 night sky tinted toward the 019 blue hue (derived) */
+  --color-yo-2: #13233d;
+  --color-yo-3: #1d3356;
+  --color-sini: #2b4c99; /* blue hour: measured 019 sky */
+  --color-sini-vaalea: #a9c1ee; /* light variant of #2b4c99 for text on night (derived) */
+  --color-hehku: #eba556; /* pier lamp / stove fire on dark (derived from 047 fire #954f18) */
+  --color-hehku-2: #f6cf9b;
+  --color-kupari: #8a4613; /* fire glow #954f18 darkened for text on snow (derived) */
+  --color-lumi: #f4f6f9; /* snow: 070 snow shadow #d3d6db lightened (derived) */
+  --color-lumi-2: #e9eef4;
+  --color-jaa: #d3dce6; /* ice / snow shadow (measured 070, tinted) */
+  --color-hirsi: #2e2119; /* log walls of the sauna (070 / 063) */
+  --color-pelastus: #c4372c; /* lifebuoy red, small accents only */
+  --color-muste: #0e1a2c;
+  --color-harmaa: #475670;
+
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-lamp: cubic-bezier(0.22, 0.7, 0.2, 1);
 }
 
 @layer base {
@@ -289,4 +314,318 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+/* ───────────────────────── Iltavuoro – project styles ───────────────────────── */
+
+@layer base {
+  html {
+    background: var(--color-yo);
+    --header-offset: 4.5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-muste);
+    background: var(--color-lumi);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline-color: var(--color-hehku);
+  }
+  .on-light :focus-visible,
+  .on-light:focus-visible {
+    outline-color: var(--color-sini);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    line-height: 1.08;
+    text-wrap: balance;
+    hyphens: manual;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-hehku-2);
+    color: var(--color-yo);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 40rem) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Buttons: amber = the lamp (primary on night), night blue = primary on snow. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.35rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      box-shadow 0.25s var(--ease-lamp),
+      transform 0.25s var(--ease-lamp);
+  }
+  .btn svg {
+    flex: none;
+    transition: transform 0.25s var(--ease-lamp);
+  }
+  .btn:hover svg.arrow {
+    transform: translateX(3px);
+  }
+  .btn-hehku {
+    background: var(--color-hehku);
+    color: var(--color-yo);
+  }
+  .btn-hehku:hover {
+    background: var(--color-hehku-2);
+    box-shadow: 0 0 0 6px rgb(235 165 86 / 0.18);
+  }
+  .btn-yo {
+    background: var(--color-yo);
+    color: #fff;
+  }
+  .btn-yo:hover {
+    background: var(--color-sini);
+  }
+  .btn-line-light {
+    border: 1.5px solid rgb(255 255 255 / 0.55);
+    color: #fff;
+  }
+  .btn-line-light:hover {
+    border-color: var(--color-hehku);
+    background: rgb(255 255 255 / 0.06);
+  }
+  .btn-line {
+    border: 1.5px solid var(--color-yo);
+    color: var(--color-yo);
+  }
+  .btn-line:hover {
+    background: var(--color-yo);
+    color: #fff;
+  }
+
+  .link {
+    color: var(--color-sini);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+  .link:hover {
+    color: var(--color-kupari);
+  }
+  .link-light {
+    color: var(--color-hehku-2);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+  .link-light:hover {
+    color: #fff;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  /* Step bullets: the avanto stairs, the recurring motif. */
+  .steps-list > li {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .steps-list > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.42em;
+    width: 1.15rem;
+    height: 0.8rem;
+    background: currentColor;
+    color: var(--color-kupari);
+    clip-path: polygon(0 0, 34% 0, 34% 34%, 67% 34%, 67% 67%, 100% 67%, 100% 100%, 0 100%);
+  }
+  .on-dark .steps-list > li::before,
+  .steps-list.on-dark > li::before {
+    color: var(--color-hehku);
+  }
+
+  /* Form controls */
+  .field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .field-input {
+    margin-top: 0.4rem;
+    display: block;
+    width: 100%;
+    border: 1.5px solid #8b98ab;
+    border-radius: 0.5rem;
+    background: #fff;
+    padding: 0.75rem 0.9rem;
+    font-size: 1rem;
+    color: var(--color-muste);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field-input:hover {
+    border-color: var(--color-sini);
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--color-sini);
+    box-shadow: 0 0 0 3px rgb(43 76 153 / 0.28);
+  }
+  .field-input[aria-invalid='true'] {
+    border-color: #b42318;
+  }
+  .field-error {
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #a31a12;
+  }
+}
+
+/* Header over a dark page top: glass on scroll. */
+.site-header {
+  background: rgb(11 22 40 / 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ── Signature moment: "Laiturin valo syttyy" (home only, html.intro, ~1.4 s, plays once) ──
+   The night closes over the hero photo, the pier lamp blooms and the light spreads out from it
+   until the photo is fully revealed; the avanto steps draw themselves under the eyebrow.
+   Decorative layers only: the H1, lead, CTAs and navigation never move or fade. */
+@property --lamp-r {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 140%;
+}
+.hero-night {
+  --lamp-r: 140%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--color-yo);
+  -webkit-mask-image: radial-gradient(circle at var(--lamp-x, 45%) var(--lamp-y, 38%), transparent var(--lamp-r), #000 calc(var(--lamp-r) + 18%));
+  mask-image: radial-gradient(circle at var(--lamp-x, 45%) var(--lamp-y, 38%), transparent var(--lamp-r), #000 calc(var(--lamp-r) + 18%));
+  opacity: 0;
+}
+.hero-glow {
+  position: absolute;
+  left: var(--lamp-x, 45%);
+  top: var(--lamp-y, 38%);
+  width: 46vmax;
+  height: 46vmax;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(246 207 155 / 0.42) 0%, rgb(235 165 86 / 0.16) 28%, transparent 62%);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  scale: 1;
+}
+.step-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+html.intro .hero-night {
+  animation: night-lift 1.4s var(--ease-lamp) both;
+}
+html.intro .hero-glow {
+  animation: lamp-on 1.4s var(--ease-lamp) both;
+}
+html.intro .step-draw path {
+  animation: step-draw 1.1s 0.25s var(--ease-lamp) both;
+}
+@keyframes night-lift {
+  0% {
+    opacity: 0.92;
+    --lamp-r: 0%;
+  }
+  18% {
+    opacity: 0.92;
+    --lamp-r: 2%;
+  }
+  100% {
+    opacity: 0;
+    --lamp-r: 120%;
+  }
+}
+@keyframes lamp-on {
+  0% {
+    opacity: 0;
+    scale: 0.15;
+  }
+  22% {
+    opacity: 1;
+    scale: 0.35;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.55;
+    scale: 1;
+  }
+}
+@keyframes step-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Scroll reveals for images: progressive enhancement (html.js), never applied to text. */
+html.js .reveal-img {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.9s var(--ease-lamp);
+}
+html.js .reveal-img.is-in {
+  clip-path: inset(0 0 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal-img {
+    clip-path: none;
+  }
 }
