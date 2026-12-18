@@ -1,0 +1,292 @@
+@import 'tailwindcss';
+/* Tailwind scans every project file for class names. Documentation, build scripts and tests
+   never render markup, so they must not add CSS (a doc that names a blur utility would ship it). */
+@source not "../../docs";
+@source not "../../*.md";
+@source not "../../scripts";
+@source not "../../tests";
+
+/*
+ * Hades Design starter – TECHNICAL base styles only.
+ * No palette, no fonts, no component styles: every customer gets an original design system.
+ * Define the customer's tokens in @theme (colours, fonts, spacing scale …) and build the design
+ * in the project's own components.
+ */
+@theme {
+  /* Customer design tokens, e.g. --color-brand: …; --font-display: …; */
+}
+
+@layer base {
+  html {
+    /* Anchor targets land below the sticky header (useStickyHeaderOffset keeps it exact).
+       Also give --header-offset a CSS default matching the header design. */
+    scroll-padding-top: var(--header-offset, 0px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Visible keyboard focus everywhere; restyle per design but never remove. */
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* Programmatic focus targets (route changes, skip link, in-page sections). */
+  #main:focus,
+  [tabindex='-1']:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /*
+   * Pointer cursor on every enabled clickable element – Master Prompt §15 "Mandatory Pointer Cursor
+   * for Interactive Elements" (Hermes, Apollo and Zeus). Tailwind's preflight leaves buttons with
+   * the default arrow. `cursor` is inherited, so text, icons and images inside a control get the
+   * pointer too: the whole clickable area. :where() keeps the specificity at zero, so a component
+   * may still choose another cursor (grab, zoom-in …) with a utility class.
+   * Custom controls are <button>, <a href> or carry a widget role – never a bare <div onClick>.
+   * A <label for="…"> that is not wrapped around its checkbox/radio needs `cursor-pointer`.
+   * Keep this list in sync with INTERACTIVE in tests/starter/cursor.spec.ts.
+   */
+  :where(
+      a[href],
+      area[href],
+      button,
+      summary,
+      select,
+      input:is([type='checkbox'], [type='radio'], [type='button'], [type='submit'], [type='reset'], [type='image'], [type='file'], [type='color'], [type='range']),
+      label:has(input:is([type='checkbox'], [type='radio'])),
+      [role='button'],
+      [role='link'],
+      [role='tab'],
+      [role='menuitem'],
+      [role='menuitemcheckbox'],
+      [role='menuitemradio'],
+      [role='option'],
+      [role='switch'],
+      [role='checkbox'],
+      [role='radio'],
+      [role='treeitem']
+    ) {
+    cursor: pointer;
+  }
+
+  /* Disabled controls (and the label of a disabled checkbox/radio) never show the pointer. */
+  :where(:disabled, [aria-disabled='true'], label:has(input:is([type='checkbox'], [type='radio']):disabled)) {
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Breadcrumbs and subpage header band (core/routing/Breadcrumbs, core/media/PageBand).
+ * STRUCTURE ONLY: layout, layers, height and scrim. Every colour and spacing is a --band-* variable
+ * with a neutral fallback; set the variables in the design system (on :root, a class or the band's
+ * className). :where() keeps the specificity at zero and the components layer is below utilities,
+ * so any class or Tailwind utility overrides these rules.
+ */
+@layer components {
+  :where([data-breadcrumbs] ol) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25em 0.5em;
+  }
+  :where([data-breadcrumbs] li) {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+  }
+
+  :where(.page-band) {
+    --_band-bg: var(--band-bg, #1f1f1f);
+    --_band-text: var(--band-text, #fff);
+    --_band-scrim: var(--band-scrim-color, #000);
+    --_band-offset: 0px;
+    --_band-pad-y: var(--band-pad-y, clamp(1.25rem, 4svh, 3rem));
+    --_band-gap: var(--band-gap, 0.75rem);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-height: calc(var(--band-h-phone, min(50svh, 420px)) + var(--_band-offset));
+    overflow: clip;
+    background: var(--_band-bg);
+    color: var(--_band-text);
+  }
+  :where(.page-band[data-tone='dark']) {
+    --_band-bg: var(--band-bg, #ececec);
+    --_band-text: var(--band-text, #141414);
+    --_band-scrim: var(--band-scrim-color, #fff);
+  }
+  /* A transparent header over the band (underHeader): the band grows by the header's height. */
+  :where(.page-band[data-under-header]) {
+    --_band-offset: var(--header-offset, 0px);
+  }
+  @media (min-width: 48rem) {
+    :where(.page-band) {
+      min-height: calc(var(--band-h-desktop, min(55svh, 560px)) + var(--_band-offset));
+    }
+  }
+
+  /* Layers: photo, scrim, motif (behind the text, inside the band's own stacking context). */
+  :where(.page-band__media) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  :where(.page-band__media img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--band-focus-phone, var(--band-focus, 50% 50%));
+  }
+  @media (min-width: 48rem) {
+    :where(.page-band__media img) {
+      object-position: var(--band-focus, 50% 50%);
+    }
+  }
+
+  :where(.page-band__scrim) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: var(--band-scrim-strength, 0.6);
+    background: var(--_band-scrim);
+  }
+  :where(.page-band[data-scrim='start'] .page-band__scrim) {
+    background: linear-gradient(to right, var(--_band-scrim) 0%, var(--_band-scrim) 30%, transparent 90%);
+  }
+  :where(.page-band[data-scrim='end'] .page-band__scrim) {
+    background: linear-gradient(to left, var(--_band-scrim) 0%, var(--_band-scrim) 30%, transparent 90%);
+  }
+  :where(.page-band[data-scrim='top'] .page-band__scrim) {
+    background: linear-gradient(to bottom, var(--_band-scrim) 0%, var(--_band-scrim) 30%, transparent 90%);
+  }
+  :where(.page-band[data-scrim='bottom'] .page-band__scrim) {
+    background: linear-gradient(to top, var(--_band-scrim) 0%, var(--_band-scrim) 30%, transparent 90%);
+  }
+  /* Phones: the text spans the width, so a side gradient would leave its end unprotected. */
+  @media (max-width: 47.99rem) {
+    :where(.page-band:is([data-scrim='start'], [data-scrim='end'])[data-vertical='end'] .page-band__scrim) {
+      background: linear-gradient(to top, var(--_band-scrim) 0%, var(--_band-scrim) 45%, transparent 100%);
+    }
+    :where(.page-band:is([data-scrim='start'], [data-scrim='end'])[data-vertical='center'] .page-band__scrim) {
+      background: var(--_band-scrim);
+    }
+  }
+
+  :where(.page-band__motif) {
+    position: absolute;
+    z-index: -1;
+    color: var(--band-motif-color, currentColor);
+    line-height: 0;
+    pointer-events: none;
+  }
+  :where(.page-band__motif[data-placement$='-edge']) {
+    inset-inline: 0;
+  }
+  :where(.page-band__motif[data-placement$='-edge'] > *) {
+    display: block;
+    width: 100%;
+  }
+  :where(.page-band__motif[data-placement='bottom-edge']) {
+    bottom: 0;
+  }
+  :where(.page-band__motif[data-placement='top-edge']) {
+    top: var(--_band-offset);
+  }
+  :where(.page-band__motif[data-placement^='top-']:not([data-placement='top-edge'])) {
+    top: var(--_band-offset);
+  }
+  :where(.page-band__motif[data-placement^='bottom-']:not([data-placement='bottom-edge'])) {
+    bottom: 0;
+  }
+  :where(.page-band__motif[data-placement$='-start']) {
+    inset-inline-start: 0;
+  }
+  :where(.page-band__motif[data-placement$='-end']:not([data-placement$='-edge'])) {
+    inset-inline-end: 0;
+  }
+  :where(.page-band__motif[data-placement='free']) {
+    inset: 0;
+  }
+  :where(.page-band__motif[data-placement='under-title']) {
+    position: static;
+    z-index: auto;
+  }
+
+  /* Content: centred column, text at the bottom (default) or in the middle. */
+  :where(.page-band__inner) {
+    box-sizing: border-box;
+    display: grid;
+    align-content: end;
+    width: 100%;
+    max-width: var(--band-content-max, 72rem);
+    margin-inline: auto;
+    padding: calc(var(--_band-pad-y) + var(--_band-offset)) var(--band-pad-x, clamp(1rem, 4vw, 3rem)) var(--_band-pad-y);
+  }
+  :where(.page-band[data-vertical='center'] .page-band__inner) {
+    align-content: center;
+  }
+  :where(.page-band__content) {
+    display: grid;
+    justify-items: start;
+    gap: var(--_band-gap);
+    max-width: var(--band-text-max, 42rem);
+  }
+  :where(.page-band[data-align='center'] .page-band__content) {
+    justify-self: center;
+    justify-items: center;
+    text-align: center;
+  }
+  :where(.page-band[data-align='end'] .page-band__content) {
+    justify-self: end;
+    justify-items: end;
+    text-align: end;
+  }
+  :where(.page-band__actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--_band-gap);
+  }
+  :where(.page-band[data-align='center'] :is(.page-band__actions, [data-breadcrumbs] ol)) {
+    justify-content: center;
+  }
+  :where(.page-band[data-align='end'] :is(.page-band__actions, [data-breadcrumbs] ol)) {
+    justify-content: flex-end;
+  }
+}
+
+/* Skip link (core/a11y): hidden until focused, then on top of everything. */
+.skip-link {
+  position: fixed;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: Canvas;
+  color: CanvasText;
+  border: 2px solid CanvasText;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Form honeypot (core/forms): off-screen, never shown. */
+.hp-field {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
