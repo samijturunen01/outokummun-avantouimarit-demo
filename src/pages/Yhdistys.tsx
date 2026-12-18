@@ -92,7 +92,7 @@ export function YhdistysPage() {
                 ”Avantouinti ja sauna ovat monelle paikka rentoutua, palautua, tavata ihmisiä ja hakea hyvää oloa arjen keskelle. … Tehdään yhdessä saunasta
                 paikka, jonne jokaisen on mukava tulla!”
               </p>
-              <footer className="mt-3 text-base text-white/70">– Marko K. yhdistyksen Facebook-ryhmässä 15.11.2026</footer>
+              <p className="mt-3 text-base text-white/70">– Marko K. yhdistyksen Facebook-ryhmässä 15.11.2026</p>
             </blockquote>
           </div>
           <div className="lg:col-span-6">

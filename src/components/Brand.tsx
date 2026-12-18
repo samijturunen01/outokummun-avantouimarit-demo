@@ -16,7 +16,7 @@ export function Wordmark({ tone = 'light', size = 'md' }: { tone?: 'light' | 'da
     <span className="flex items-center gap-3">
       <Mark className={lg ? 'h-14 w-14' : 'h-11 w-11'} />
       <span className="flex flex-col leading-none">
-        <span className={`eyebrow ${lg ? 'text-[0.78rem]' : 'text-[0.68rem]'} ${tone === 'light' ? 'text-sini-vaalea' : 'text-sini'}`}>Outokummun</span>
+        <span className={`eyebrow ${lg ? 'text-[0.78rem]' : 'text-[0.68rem]'} ${tone === 'light' ? 'text-sini-vaalea' : 'text-sini'}`}>{'Outokummun '}</span>
         <span className={`font-display font-semibold tracking-[-0.01em] ${lg ? 'text-[1.7rem]' : 'text-[1.32rem]'} ${tone === 'light' ? 'text-white' : 'text-yo'}`}>
           Avantouimarit
         </span>

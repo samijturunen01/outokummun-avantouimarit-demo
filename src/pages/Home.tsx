@@ -59,35 +59,35 @@ function Hero() {
       <div aria-hidden="true" className="hero-glow -z-10" />
       <div aria-hidden="true" className="hero-night -z-10" />
 
-      <div className="wrap flex flex-1 flex-col justify-end pt-10 pb-5 md:justify-center md:pt-16 md:pb-40">
+      <div className="wrap flex flex-1 flex-col justify-end pt-6 pb-4 md:justify-center md:pt-14 md:pb-40 lg:pb-14">
         <div className="max-w-[37rem]">
           <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-2 text-hehku">
             <StepLine draw width={56} className="flex-none" />
             Kolmikanta · Outokumpu
           </p>
-          <h1 id="hero-title" className="mt-4 text-[clamp(2.15rem,1.2rem+4.2vw,min(4.6rem,10.5svh))] text-white">
+          <h1 id="hero-title" className="mt-4 text-[clamp(2rem,1.1rem+4.2vw,min(4.6rem,9.5svh))] text-white">
             Avantouintia ja puusaunan löylyjä Kolmikannassa
           </h1>
-          <p className="mt-4 text-[1.05rem] text-white/90 sm:text-xl">
-            Pidämme avannon auki ja vanhan hirsisaunan lämpimänä tiistaisin, torstaisin ja sunnuntaisin. Kokeilemaan pääset ilman
-            ilmoittautumista – kertamaksu {prices.kertakavija} €, opiskelijoille {prices.opiskelija} €.
+          <p className="mt-3 text-base text-white/90 sm:mt-4 sm:text-xl">
+            Avanto auki ja vanha hirsisauna lämpimänä tiistaisin, torstaisin ja sunnuntaisin. Kokeilemaan pääset ilman ilmoittautumista –
+            kertamaksu {prices.kertakavija} €, opiskelijoille {prices.opiskelija} €.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/kokeile-avantoa" className="btn btn-hehku" onClick={() => track('cta_click', { location: 'hero', label: 'tule_kokeilemaan' })}>
+          <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-6 sm:gap-3">
+            <Link to="/kokeile-avantoa" className="btn btn-hehku max-sm:min-h-11 max-sm:px-4 max-sm:text-[0.95rem]" onClick={() => track('cta_click', { location: 'hero', label: 'tule_kokeilemaan' })}>
               Tule kokeilemaan
               <Arrow />
             </Link>
-            <Link to="/jaseneksi" className="btn btn-line-light" onClick={() => track('cta_click', { location: 'hero', label: 'jaseneksi' })}>
+            <Link to="/jaseneksi" className="btn btn-line-light max-sm:min-h-11 max-sm:px-4 max-sm:text-[0.95rem]" onClick={() => track('cta_click', { location: 'hero', label: 'jaseneksi' })}>
               Liity jäseneksi
             </Link>
           </div>
-          <LiveStatusChip className="mt-5 text-[0.95rem]" />
+          <LiveStatusChip className="mt-4 text-[0.9rem] sm:mt-5 sm:text-[0.95rem]" />
         </div>
       </div>
 
       {/* Full-bleed hybrid: three more views of the place over the photo's lower edge. */}
-      <div className="wrap relative pb-5 md:absolute md:inset-x-0 md:bottom-0 md:pb-8">
-        <ul className="grid grid-cols-3 gap-2.5 md:ml-auto md:max-w-[34rem] md:gap-3">
+      <div className="wrap relative pb-4 md:absolute md:inset-x-0 md:bottom-0 md:pb-8">
+        <ul className="grid grid-cols-3 gap-2 md:ml-auto md:max-w-[34rem] md:gap-3 lg:max-w-[23rem] xl:max-w-[31rem]">
           {thumbs.map((t) => (
             <li key={t.name}>
               <Link
@@ -95,10 +95,10 @@ function Hero() {
                 className="group block overflow-hidden rounded-lg ring-1 ring-white/25 transition hover:ring-2 hover:ring-hehku"
                 onClick={() => track('cta_click', { location: 'hero_strip', label: t.label })}
               >
-                <span className="relative block aspect-[4/3] md:aspect-[5/4]">
+                <span className="relative block aspect-[16/10] md:aspect-[5/4]">
                   <ResponsiveImage name={t.name} alt={t.alt} sizes="(max-width: 47.99rem) 31vw, 11rem" fill imgClassName="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                 </span>
-                <span className="block bg-yo/90 px-2.5 py-1.5 text-[0.8rem] font-semibold text-white md:text-sm">{t.label}</span>
+                <span className="block bg-yo/90 px-2 py-1 text-[0.78rem] font-semibold text-white md:px-2.5 md:py-1.5 md:text-sm">{t.label}</span>
               </Link>
             </li>
           ))}
@@ -280,7 +280,7 @@ function Community() {
           />
           <blockquote className="mt-10 border-l-4 border-hehku pl-5">
             <p className="font-display text-2xl text-white sm:text-3xl">”Avanto on talvisin aikamoinen henkireikä.”</p>
-            <footer className="mt-3 text-white/75">– Marko K., avantouimari, yhdistyksen Facebook-ryhmässä lokakuussa 2026</footer>
+            <p className="mt-3 text-white/75">– Marko K., avantouimari, yhdistyksen Facebook-ryhmässä lokakuussa 2026</p>
           </blockquote>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link to="/jaseneksi" className="btn btn-hehku">

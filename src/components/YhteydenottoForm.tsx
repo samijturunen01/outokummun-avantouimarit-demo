@@ -40,7 +40,7 @@ export function YhteydenottoForm({ topic, submitLabel = 'Lähetä viesti', compa
       <ErrorSummary form={form} className="rounded-xl border-2 border-[#b42318] bg-white p-5 text-[#7a1a12] [&_a]:font-semibold [&_a]:underline [&_h2]:font-sans [&_h2]:text-lg [&_h2]:font-bold" />
       <p className="text-sm text-harmaa">Tähdellä (*) merkityt kentät ovat pakollisia.</p>
 
-      <fieldset className={compactTopics ? 'sr-only' : undefined}>
+      <fieldset id={form.ids.aihe} tabIndex={-1} className={compactTopics ? "sr-only" : undefined}>
         <legend className="field-label text-yo">
           {aihe.label}
           <span aria-hidden="true"> *</span>
@@ -98,7 +98,7 @@ export function YhteydenottoForm({ topic, submitLabel = 'Lähetä viesti', compa
           {form.isSubmitting ? 'Lähetetään…' : submitLabel}
         </button>
       </div>
-      <FormStatusMessage form={form} className="rounded-lg border border-jaa bg-white p-4 font-semibold text-yo" />
+      <FormStatusMessage form={form} className="rounded-lg border border-jaa bg-white p-4 font-semibold text-yo empty:hidden" />
       <p className="text-sm text-harmaa">
         Voit kysyä myös yhdistyksen{' '}
         <ExternalLink href={facebookGroup.url} className="link">

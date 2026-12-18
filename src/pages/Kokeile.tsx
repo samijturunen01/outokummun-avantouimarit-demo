@@ -34,6 +34,23 @@ export function KokeilePage() {
         }
       />
 
+      <nav aria-label="Tällä sivulla" className="border-b border-jaa bg-white">
+        <ul className="wrap flex gap-x-6 gap-y-1 overflow-x-auto py-3 text-[0.95rem] font-semibold whitespace-nowrap">
+          {[
+            ['uintiajat', 'Uintiajat'],
+            ['hinnat', 'Hinnat'],
+            ['ensikertalaiselle', 'Ensikertalaiselle'],
+            ['kysymykset', 'Kysymykset'],
+          ].map(([id, label]) => (
+            <li key={id}>
+              <SectionLink to={`/kokeile-avantoa#${id}`} className="inline-block py-1.5 text-sini underline-offset-4 hover:underline">
+                {label}
+              </SectionLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <section aria-labelledby="uintiajat" className="on-light py-16 md:py-24">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">

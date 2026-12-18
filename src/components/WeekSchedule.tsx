@@ -6,12 +6,12 @@ import { slots, swimDays, weekdayNames, weekdayShort, formatTime, type Weekday }
 
 const week: Weekday[] = [1, 2, 3, 4, 5, 6, 0]
 
-function SlotBlock({ who, from, to, label }: (typeof slots)[number]) {
+function SlotBlock({ who, from, to, label, compact = false }: (typeof slots)[number] & { compact?: boolean }) {
   const members = who === 'jasenet'
   return (
-    <div className={`rounded-lg px-3 py-2.5 ${members ? 'bg-sini text-white' : 'bg-hehku text-yo'}`}>
-      <p className="text-[0.78rem] font-bold tracking-wide uppercase opacity-90">{members ? 'Jäsenet' : 'Kaikki'}</p>
-      <p className="nowrap font-display text-lg leading-tight font-semibold">
+    <div className={`min-w-0 rounded-lg ${compact ? 'px-1.5 py-2 text-center' : 'px-3 py-2.5'} ${members ? 'bg-sini text-white' : 'bg-hehku text-yo'}`}>
+      <p className={`font-bold uppercase opacity-90 ${compact ? 'text-[0.62rem] tracking-[0.02em]' : 'text-[0.78rem] tracking-wide'}`}>{members ? 'Jäsenet' : 'Kaikki'}</p>
+      <p className={`nowrap font-display leading-tight font-semibold ${compact ? 'text-base' : 'text-lg'}`}>
         {formatTime(from)}–{formatTime(to)}
       </p>
       <span className="sr-only">{label}</span>
@@ -42,14 +42,14 @@ export function WeekSchedule() {
         {week.map((d) => {
           const on = swimDays.includes(d)
           return (
-            <li key={d} className={`flex min-h-[15rem] flex-col gap-2 rounded-xl p-2 ${on ? 'bg-lumi-2' : 'bg-lumi'}`}>
+            <li key={d} className={`flex min-h-[13rem] min-w-0 flex-col gap-2 rounded-xl p-1.5 ${on ? 'bg-lumi-2' : 'bg-lumi'}`}>
               <p className={`text-center text-sm font-bold tracking-wider uppercase ${on ? 'text-yo' : 'text-harmaa'}`}>
                 <abbr title={weekdayNames[d]} className="no-underline">
                   {weekdayShort[d]}
                 </abbr>
               </p>
               {on ? (
-                slots.map((s) => <SlotBlock key={s.who} {...s} />)
+                slots.map((s) => <SlotBlock key={s.who} {...s} compact />)
               ) : (
                 <p className="mt-auto mb-auto text-center text-sm text-harmaa">
                   <span aria-hidden="true">–</span>
